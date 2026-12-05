@@ -19,7 +19,7 @@ export default async function AdminCommentsPage() {
     <NoticeOnLoad message={error ? "Comments could not be loaded. Check the Phase 2 database setup and try again." : null} />
     <div className="admin-titlebar"><div><div className="eyebrow">Reader comments</div><h1 className="serif">Comments</h1></div><span>{comments.length} {comments.length === 1 ? "comment" : "comments"}</span></div>
     {error ? <div className="admin-message" role="alert">Comments could not be loaded. Check that the Phase 2 migration is applied.</div> : comments.length ? <div className="moderation-list">{comments.map((comment) => <article className="panel moderation-card" key={comment.id}>
-      <div className="moderation-meta"><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</time><Link className="text-link" href={`/devotions/${comment.devotion_slug}`}>{comment.devotion_title || "Open devotional"}</Link></div>
+      <div className="moderation-meta"><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Manila" })}</time><Link className="text-link" href={`/devotions/${comment.devotion_slug}`}>{comment.devotion_title || "Open devotional"}</Link></div>
       <h2>{comment.display_name}</h2><p>{comment.body}</p>
       <ModerationActions commentId={comment.id} />
     </article>)}</div> : <div className="empty-state"><h2 className="serif">No comments yet.</h2><p>Reader comments appear directly on each devotional and can be removed here if needed.</p></div>}
