@@ -64,7 +64,6 @@ export async function getApprovedComments(devotionId: string): Promise<PublicCom
   const { data, error } = await supabase.from("devotion_comments")
     .select("id,display_name,body,created_at")
     .eq("devotion_id", devotionId)
-    .eq("status", "approved")
     .order("created_at", { ascending: true })
     .limit(100);
   if (error) throw new Error("Comments could not be loaded.");
