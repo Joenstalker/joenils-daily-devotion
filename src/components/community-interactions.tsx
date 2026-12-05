@@ -72,7 +72,7 @@ export function CommentSection({ devotionId, comments }: { devotionId: string; c
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "The comment could not be submitted.");
       if (data.comment && typeof data.comment.id === "string") {
-        setVisibleComments((current) => [...(current ?? []), data.comment as PublicComment]);
+        setVisibleComments((current) => [data.comment as PublicComment, ...(current ?? [])]);
         setOwnCommentIds((current) => new Set(current).add(data.comment.id as string));
       }
       setBody(""); setStatus(data.message ?? "Thank you. Your comment is now visible."); showSuccess(data.message ?? "Thank you. Your comment is now visible.");
@@ -113,7 +113,7 @@ export function CommentSection({ devotionId, comments }: { devotionId: string; c
       <div className="comment-form-footer"><span aria-live="polite" role="status">{status}</span><button className="button" type="submit" disabled={busy}>{busy ? "Posting…" : "Post comment"}</button></div>
     </form>
     <div className="approved-comments" aria-live="polite">
-      {visibleComments === null ? <p className="no-comments" role="status">Comments are temporarily unavailable.</p> : visibleComments.length ? visibleComments.map((comment) => <article className="approved-comment" key={comment.id}><div className="comment-byline"><strong>{comment.display_name}</strong><div className="comment-byline-actions"><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })}</time>{ownCommentIds.has(comment.id) ? <button className="comment-delete-button" type="button" onClick={() => deleteOwnComment(comment.id)} disabled={deletingId === comment.id}>{deletingId === comment.id ? "Deleting…" : "Delete"}</button> : null}</div></div><p>{comment.body}</p></article>) : <p className="no-comments">No comments yet. You can be the first to share a kind reflection.</p>}
+      {visibleComments === null ? <p className="no-comments" role="status">Comments are temporarily unavailable.</p> : visibleComments.length ? visibleComments.map((comment) => <article className="approved-comment" key={comment.id}><div className="comment-byline"><strong>{comment.display_name}</strong><div className="comment-byline-actions"><time dateTime={comment.created_at} suppressHydrationWarning>{new Date(comment.created_at).toLocaleString("en", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })}</time>{ownCommentIds.has(comment.id) ? <button className="comment-delete-button" type="button" onClick={() => deleteOwnComment(comment.id)} disabled={deletingId === comment.id}>{deletingId === comment.id ? "Deleting…" : "Delete"}</button> : null}</div></div><p>{comment.body}</p></article>) : <p className="no-comments">No comments yet. You can be the first to share a kind reflection.</p>}
     </div>
   </section>;
 }
