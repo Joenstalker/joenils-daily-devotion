@@ -16,7 +16,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return { title: "Devotional" };
   const title = displayTitle(entry) ?? "Devotional";
   const description = getExcerpt(entry.document) ?? "A quiet space for God’s Word, reflections, and daily growth.";
-  return { title, description, alternates: { canonical: `/devotions/${entry.slug}` }, openGraph: { type: "article", url: `/devotions/${entry.slug}`, title, description, publishedTime: entry.published_at ?? undefined } };
+  return {
+    title,
+    description,
+    alternates: { canonical: `/devotions/${entry.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/devotions/${entry.slug}`,
+      title,
+      description,
+      publishedTime: entry.published_at ?? undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
 }
 
 export default async function DevotionPage({ params }: Props) {

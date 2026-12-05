@@ -182,6 +182,13 @@ export function DevotionEditor({ entry }: { entry: Devotion }) {
     return () => { if (timer) clearTimeout(timer); };
   }, [entry.document, entry.title_override, localKey]);
 
+  useEffect(() => {
+    if (entry.revision > revisionRef.current) {
+      revisionRef.current = entry.revision;
+      setLatestRevision(entry.revision);
+    }
+  }, [entry.revision]);
+
   useEffect(() => () => { if (saveTimer.current) clearTimeout(saveTimer.current); }, []);
 
   function updateTitleOverride(value: string) {
@@ -248,9 +255,12 @@ export function DevotionEditor({ entry }: { entry: Devotion }) {
         return;
       }
       try { localStorage.removeItem(localKey); } catch { /* Publishing succeeded; local cache is optional. */ }
+      revisionRef.current += 1;
+      setLatestRevision(revisionRef.current);
+      setSaveState("saved");
+      setPublishing(false);
       dismissNotification(toastId);
       showSuccess(entry.status === "published" ? "Your devotional is updated for readers." : "Your devotional is now published.");
-      router.push(`/devotions/${result.slug}`);
       router.refresh();
     } catch {
       dismissNotification(toastId);
@@ -288,7 +298,6 @@ export function DevotionEditor({ entry }: { entry: Devotion }) {
       dismissNotification(toastId);
       showSuccess("This devotional is now private. Its saved writing is safe.");
       router.push("/admin/devotions");
-      router.refresh();
       }
     } catch {
       dismissNotification(toastId);

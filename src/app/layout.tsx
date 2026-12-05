@@ -16,6 +16,12 @@ export const metadata: Metadata = {
     siteName: "Joenil’s Daily Devotion",
     title: "Joenil’s Daily Devotion",
     description: "A quiet space for God’s Word, reflections, and daily growth.",
+    images: [{ url: "/images/home-misty-lake.webp", width: 1200, height: 630, alt: "Joenil’s Daily Devotion" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Joenil’s Daily Devotion",
+    description: "A quiet space for God’s Word, reflections, and daily growth.",
   },
 };
 
