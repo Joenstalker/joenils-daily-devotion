@@ -72,13 +72,13 @@ button { color: inherit; }
 .site-shell::before { width: 32rem; height: 32rem; top: 26rem; left: -25rem; border: 1px solid var(--line); box-shadow: 0 0 0 3rem rgba(116, 134, 108, .025), 0 0 0 6rem rgba(116, 134, 108, .02); }
 .site-shell::after { width: 28rem; height: 28rem; top: 69rem; right: -23rem; border: 1px solid var(--line); box-shadow: 0 0 0 3rem rgba(116, 134, 108, .025), 0 0 0 6rem rgba(116, 134, 108, .02); }
 .site-shell.home-page::before, .site-shell.archive-page::before { position: fixed; inset: 0; width: auto; height: auto; top: 0; left: 0; border: 0; border-radius: 0; box-shadow: none; filter: none; background-position: center; background-size: cover; background-repeat: no-repeat; }
-.site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .5), rgba(244, 241, 232, .78)), url("/images/home-garden-path.webp"); }
-.site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .48), rgba(244, 241, 232, .8)), url("/images/archive-reading-desk.webp"); }
-:root[data-theme="dark"] .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-garden-path.webp"); }
-:root[data-theme="dark"] .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-reading-desk.webp"); }
+.site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .5), rgba(244, 241, 232, .78)), url("/images/home-misty-lake.webp"); }
+.site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .48), rgba(244, 241, 232, .8)), url("/images/archive-old-world-library.webp"); }
+:root[data-theme="dark"] .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-misty-lake.webp"); }
+:root[data-theme="dark"] .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-old-world-library.webp"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-garden-path.webp"); }
-  :root:not([data-theme="light"]) .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-reading-desk.webp"); }
+  :root:not([data-theme="light"]) .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-misty-lake.webp"); }
+  :root:not([data-theme="light"]) .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-old-world-library.webp"); }
 }
 .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .reading-container { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
