@@ -435,6 +435,10 @@ button { color: inherit; }
 }
 .footer-link-button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .footer-link-button:hover { color: var(--ink); }
+.comment-byline-actions { display: flex; align-items: center; gap: 12px; }
+.comment-delete-button { padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.comment-delete-button:hover:not(:disabled) { color: var(--ink); }
+.comment-delete-button:disabled { opacity: 0.6; cursor: default; }
 .cookie-banner { position: fixed; right: 24px; bottom: 24px; left: 24px; z-index: 40; max-width: 720px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper-strong); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
 .cookie-banner-copy { display: grid; gap: 4px; }
 .cookie-banner-copy h2 { margin: 0; font-size: 20px; line-height: 1.2; }

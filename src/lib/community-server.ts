@@ -17,7 +17,13 @@ function hmac(value: string) {
 
 export function getRequestFingerprint(request: NextRequest) {
   const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return ip ? hmac(`ip:${ip}`) : null;
+  if (ip) return hmac(`ip:${ip}`);
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0]?.trim().toLowerCase();
+  if (host === "localhost" || host.startsWith("localhost:") || host === "127.0.0.1" || host.startsWith("127.0.0.1:")) {
+    return hmac("ip:127.0.0.1");
+  }
+  const visitor = request.cookies.get("devotion_visitor")?.value;
+  return visitor ? hmac(`visitor:${visitor}`) : null;
 }
 
 export function getVisitorHash(token: string) { return /^[A-Za-z0-9_-]{40,80}$/.test(token) ? hmac(`visitor:${token}`) : null; }
@@ -32,8 +38,19 @@ export async function allowRequest(client: NonNullable<ReturnType<typeof createC
 
 export function sameSiteRequest(request: NextRequest) {
   const origin = request.headers.get("origin");
+  if (!origin) return false;
+  let originUrl: URL;
+  try { originUrl = new URL(origin); } catch { return false; }
+
   const site = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!origin || !site) return false;
-  try { return new URL(origin).origin === new URL(site).origin; } catch { return false; }
+  if (site) {
+    try { if (originUrl.origin === new URL(site).origin) return true; } catch { /* ignore invalid configured URL */ }
+  }
+
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0]?.trim();
+  if (!host || !/^[a-z0-9.-]+(:\d+)?$/i.test(host)) return false;
+  const isLocal = host === "localhost" || host.startsWith("localhost:") || host === "127.0.0.1" || host.startsWith("127.0.0.1:");
+  const proto = isLocal ? originUrl.protocol : "https:";
+  return originUrl.origin === `${proto}//${host}`;
 }
 
