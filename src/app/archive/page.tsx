@@ -29,7 +29,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
   const pageCount = Math.max(1, Math.ceil(total / 12));
   const pageUrl = (nextPage: number) => `/archive?${new URLSearchParams({ ...(searching ? { q: query } : {}), page: String(nextPage) })}`;
   return (
-    <div className="site-shell">
+    <div className="site-shell archive-page">
       <SiteHeader active="archive" />
       <main className="container">
         <header className="archive-intro">

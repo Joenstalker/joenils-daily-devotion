@@ -12,7 +12,7 @@ export default async function HomePage() {
   try { entries = await getLatestPublished(3); } catch { loadFailed = true; }
 
   return (
-    <div className="site-shell">
+    <div className="site-shell home-page">
       <SiteHeader active="home" />
       <main className="container">
         <section className="hero" aria-labelledby="welcome-title">
