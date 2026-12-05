@@ -71,14 +71,17 @@ button { color: inherit; }
 .site-shell::before, .site-shell::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; filter: blur(1px); }
 .site-shell::before { width: 32rem; height: 32rem; top: 26rem; left: -25rem; border: 1px solid var(--line); box-shadow: 0 0 0 3rem rgba(116, 134, 108, .025), 0 0 0 6rem rgba(116, 134, 108, .02); }
 .site-shell::after { width: 28rem; height: 28rem; top: 69rem; right: -23rem; border: 1px solid var(--line); box-shadow: 0 0 0 3rem rgba(116, 134, 108, .025), 0 0 0 6rem rgba(116, 134, 108, .02); }
-.site-shell.home-page::before, .site-shell.archive-page::before { position: fixed; inset: 0; width: auto; height: auto; top: 0; left: 0; border: 0; border-radius: 0; box-shadow: none; filter: none; background-position: center; background-size: cover; background-repeat: no-repeat; }
-.site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .5), rgba(244, 241, 232, .78)), url("/images/home-misty-lake.webp"); }
-.site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .48), rgba(244, 241, 232, .8)), url("/images/archive-old-world-library.webp"); }
-:root[data-theme="dark"] .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-misty-lake.webp"); }
-:root[data-theme="dark"] .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-old-world-library.webp"); }
+.site-shell.home-page::before, .site-shell.archive-page::before, .site-shell.devotion-page::before { position: fixed; inset: 0; width: auto; height: auto; top: 0; left: 0; border: 0; border-radius: 0; box-shadow: none; filter: none; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .64), rgba(244, 241, 232, .84)), url("/images/home-misty-lake.webp"); }
+.site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .64), rgba(244, 241, 232, .86)), url("/images/archive-old-world-library.webp"); }
+.site-shell.devotion-page::before { background-image: linear-gradient(180deg, rgba(244, 241, 232, .68), rgba(244, 241, 232, .86)), url("/images/devotional-olive-grove.webp"); }
+:root[data-theme="dark"] .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .72), rgba(15, 22, 18, .88)), url("/images/home-misty-lake.webp"); }
+:root[data-theme="dark"] .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .72), rgba(15, 22, 18, .89)), url("/images/archive-old-world-library.webp"); }
+:root[data-theme="dark"] .site-shell.devotion-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .76), rgba(15, 22, 18, .91)), url("/images/devotional-olive-grove.webp"); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .52), rgba(15, 22, 18, .76)), url("/images/home-misty-lake.webp"); }
-  :root:not([data-theme="light"]) .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .5), rgba(15, 22, 18, .78)), url("/images/archive-old-world-library.webp"); }
+  :root:not([data-theme="light"]) .site-shell.home-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .72), rgba(15, 22, 18, .88)), url("/images/home-misty-lake.webp"); }
+  :root:not([data-theme="light"]) .site-shell.archive-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .72), rgba(15, 22, 18, .89)), url("/images/archive-old-world-library.webp"); }
+  :root:not([data-theme="light"]) .site-shell.devotion-page::before { background-image: linear-gradient(180deg, rgba(15, 22, 18, .76), rgba(15, 22, 18, .91)), url("/images/devotional-olive-grove.webp"); }
 }
 .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .reading-container { width: min(760px, calc(100% - 48px)); margin-inline: auto; }
@@ -134,13 +137,12 @@ button { color: inherit; }
 .empty-state-mark { width: 43px; height: 43px; display: grid; place-items: center; margin: 0 auto 14px; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 23px; }
 .empty-state h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
 .empty-state p { max-width: 410px; margin: 0 auto; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.archive-intro { min-height: 280px; display: flex; flex-direction: column; justify-content: center; margin-top: 28px; padding: 48px clamp(24px, 6vw, 68px); overflow: hidden; border: 1px solid rgba(243, 239, 225, .2); border-radius: 28px; background: linear-gradient(105deg, rgba(19, 36, 28, .86) 3%, rgba(32, 54, 41, .69) 52%, rgba(32, 54, 41, .24)), url("/images/archive-reading-desk.webp") center 53% / cover no-repeat; color: #f8f5ec; box-shadow: var(--shadow); }
-.archive-intro .eyebrow { color: #e3c894; }
+.archive-intro { min-height: 280px; display: flex; flex-direction: column; justify-content: center; margin-top: 28px; padding: 48px clamp(24px, 6vw, 68px); overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--glass); color: var(--ink); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
 .archive-intro h1 { margin: 10px 0 10px; font-size: clamp(42px, 6vw, 68px); line-height: 1; }
-.archive-intro p { max-width: 540px; margin-bottom: 0; color: rgba(248, 245, 236, .84); line-height: 1.8; }
+.archive-intro p { max-width: 540px; margin-bottom: 0; color: var(--muted); line-height: 1.8; }
 .archive-list { display: grid; gap: 12px; padding-bottom: 80px; }
 .pagination { display: flex; justify-content: space-between; align-items: center; padding-bottom: 72px; color: var(--muted); font-size: 11px; }
-.archive-search { max-width: 720px; margin: 0 auto 28px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); backdrop-filter: blur(14px); }
+.archive-search { width: 100%; margin: 24px 0; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass); backdrop-filter: blur(14px); }
 .archive-search label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 11px; }
 .archive-search-row { display: flex; gap: 9px; }
 .archive-search input, .comment-form input, .comment-form textarea { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper-strong); color: var(--ink); font: inherit; }
@@ -395,7 +397,7 @@ button { color: inherit; }
   .loading-cards { grid-template-columns: 1fr; }
   .loading-card:nth-child(n+2) { display: none; }
   .devotion-card { min-height: 205px; }
-  .archive-intro { min-height: 250px; margin-top: 15px; padding: 42px 24px; border-radius: 22px; background-position: 58% center; }
+  .archive-intro { min-height: 250px; margin-top: 15px; padding: 42px 24px; border-radius: 22px; }
   .archive-search { padding: 14px; }
   .archive-search-row { align-items: stretch; flex-direction: column; }
   .archive-row { grid-template-columns: 1fr auto; gap: 9px 12px; padding: 17px; }

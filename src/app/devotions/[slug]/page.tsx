@@ -23,11 +23,11 @@ export default async function DevotionPage({ params }: Props) {
   const { slug } = await params;
   let entry: Devotion | null;
   try { entry = await getPublishedBySlug(slug); } catch {
-    return <div className="site-shell"><SiteHeader /><main className="reading-container section"><div className="empty-state"><h1 className="serif">This page is resting.</h1><p>The devotional could not be loaded just now. Please try again shortly.</p></div></main><SiteFooter /></div>;
+    return <div className="site-shell devotion-page"><SiteHeader /><main className="reading-container section"><div className="empty-state"><h1 className="serif">This page is resting.</h1><p>The devotional could not be loaded just now. Please try again shortly.</p></div></main><SiteFooter /></div>;
   }
   if (!entry) notFound();
   const [comments, heartCount] = await Promise.all([getApprovedComments(entry.id).catch(() => null), getHeartCount(entry.id).catch(() => 0)]);
-  return <div className="site-shell">
+  return <div className="site-shell devotion-page">
     <SiteHeader />
     <main className="reading-container">
       <DevotionalReading entry={entry} />
