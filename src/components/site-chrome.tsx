@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CookiePreferencesButton } from "@/components/cookie-preferences-button";
 
 export function SiteHeader({ active }: { active?: "home" | "archive" }) {
   return (
@@ -30,7 +31,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <span>A quiet space for God’s Word, reflections, and daily growth.</span>
-        <div className="footer-links"><Link href="/archive">Archive</Link><Link href="/admin/login">Owner sign in</Link></div>
+        <div className="footer-links"><Link href="/archive">Archive</Link><CookiePreferencesButton /><Link href="/admin/login">Owner sign in</Link></div>
       </div>
     </footer>
   );

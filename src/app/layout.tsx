@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "sweetalert2/dist/sweetalert2.min.css";
 import { NotificationProvider } from "@/components/notification-provider";
+import { CookieBanner } from "@/components/cookie-banner";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {children}
         <NotificationProvider />
+        <CookieBanner />
       </body>
     </html>
   );

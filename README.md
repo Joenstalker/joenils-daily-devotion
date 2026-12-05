@@ -65,7 +65,7 @@ A personal devotional journal built with Next.js App Router, TypeScript, Tiptap,
 
 Includes the public homepage, archive, published devotional pages, theme selection, owner login, dashboard, devotional list, single-document rich-text editor, autosave, recovery, synchronized preview, publishing, unpublishing, and RLS migration/tests.
 
-Comments, moderation, heart reactions, and advanced Bible-reference search are deferred to Phase 2.
+Comments, owner moderation, heart reactions, and devotional search are implemented as Phase 2 features.
 
 ## Dependencies and license references
 
@@ -83,12 +83,14 @@ Apply SQL migrations in this exact order, without resetting the database:
 1. `supabase/migrations/20261204000100_initial_schema.sql`
 2. `supabase/migrations/20261204000200_private_working_copies.sql`
 3. `supabase/migrations/20261205000100_community_interactions.sql`
+4. `supabase/migrations/20261205000200_restore_devotion_owner_read_helper.sql`
+5. `supabase/migrations/20261205000300_publish_public_comments_immediately.sql`
 
 The third migration adds published-only partial text search, moderated comments, aggregate heart counts, and server-only interaction write functions. Run `npx supabase test db` against a working local Supabase stack after applying the migrations. Do not assume Phase 1 or Phase 2 migrations are applied to a hosted project merely because the application code exists.
 
 Comment and heart POST handlers require `SUPABASE_SERVICE_ROLE_KEY` and `COMMUNITY_RATE_LIMIT_SECRET` in the server environment. Never prefix these variables with `NEXT_PUBLIC_`, commit their values, or send them to a browser. The service-role key is used only in the Next.js server module to invoke narrowly scoped database functions; public RLS grants no interaction write permissions. `COMMUNITY_RATE_LIMIT_SECRET` must be at least 32 random characters. The handler derives a keyed hash from the request IP and the database applies an atomic per-IP window (5 comments per 15 minutes; 40 heart submissions per minute). Configure the production proxy to set a trustworthy client-IP header; otherwise IP-based limits are not dependable. A visitor heart identity is stored as a keyed hash of a random, HttpOnly, SameSite cookie; clearing cookies can create a new anonymous identity.
 
-All comments enter `pending`. Approved comments alone are visible to public clients, and moderation fields are returned only by owner-authorized RPCs. The owner dashboard has a Comments queue for approving or rejecting submissions. Rejected comments are hidden from the public. Comment text is stored as plain text and rendered through React text nodes, so submitted markup is not interpreted as HTML.
+New comments are stored in PostgreSQL and become visible to public readers immediately after submission. Existing pending comments remain pending until the owner reviews them. Only approved comments are returned to public clients; moderation fields are returned only by owner-authorized RPCs. The owner dashboard retains controls to reject or manage comments after submission. Comment text is stored as plain text and rendered through React text nodes, so submitted markup is not interpreted as HTML.
 
 Search runs in PostgreSQL over the published title override and serialized rich-text document, which includes document headings, Scripture references, passage text, and body text when the author provided them. It returns the existing archive page size and preserves the query while navigating pages. It does not create or infer Scripture content.
 

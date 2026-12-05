@@ -28,7 +28,6 @@ export function OwnerLoginForm() {
         else {
           showSuccess("You’re signed in. Welcome to your writing room.");
           router.replace("/admin");
-          router.refresh();
         }
       } catch {
         dismissNotification(toastId);

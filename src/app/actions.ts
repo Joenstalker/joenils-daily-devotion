@@ -2,14 +2,28 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { isSiteOwner } from "@/lib/auth";
 import { hasDocumentContent, parseDocumentJson, plainText, slugify, validateDocument, type RichNode } from "@/lib/content";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const RECOVERY_COOKIE = "jdd-password-recovery";
 
-function getConfiguredSiteOrigin() {
+async function getConfiguredSiteOrigin() {
+  try {
+    const headerStore = await headers();
+    const rawHost = headerStore.get("x-forwarded-host") ?? headerStore.get("host");
+    const host = rawHost?.split(",")[0]?.trim();
+    if (host && /^[a-z0-9.-]+(:\d+)?$/i.test(host)) {
+      const isLocal = host === "localhost" || host.startsWith("localhost:") || host === "127.0.0.1" || host.startsWith("127.0.0.1:");
+      const rawProto = headerStore.get("x-forwarded-proto")?.split(",")[0]?.trim();
+      const proto = isLocal ? (rawProto === "https" ? "https" : "http") : "https";
+      return new URL(`${proto}://${host}`).origin;
+    }
+  } catch {
+    // Fall back to configured NEXT_PUBLIC_SITE_URL when request headers are unavailable.
+  }
+
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (!configured) return null;
   try {
@@ -28,7 +42,7 @@ export async function requestOwnerPasswordReset(formData: FormData) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const siteOrigin = getConfiguredSiteOrigin();
+  const siteOrigin = await getConfiguredSiteOrigin();
   if (!supabase || !siteOrigin) return { error: "Password recovery is temporarily unavailable. Try again later." };
   try {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -54,7 +68,7 @@ export async function requestOwnerPasswordReset(formData: FormData) {
 
 export async function signInWithGoogle() {
   const supabase = await createSupabaseServerClient();
-  const siteOrigin = getConfiguredSiteOrigin();
+  const siteOrigin = await getConfiguredSiteOrigin();
   if (!supabase || !siteOrigin) redirect("/admin/login?auth_error=config");
 
   const { data, error } = await supabase.auth.signInWithOAuth({

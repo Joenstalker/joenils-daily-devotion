@@ -1,5 +1,5 @@
 begin;
-select plan(26);
+select plan(27);
 
 insert into auth.users (id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
 values
@@ -54,7 +54,11 @@ select is(public.consume_community_rate_limit('comment', repeat('c', 64), 1, 900
 select is(public.consume_community_rate_limit('comment', repeat('c', 64), 1, 900), false, 'server rate limiter rejects a request over the limit');
 select is(public.record_devotion_heart('20000000-0000-0000-0000-000000000001', repeat('b', 64)), 2::bigint, 'server heart writer records a new unique visitor reaction');
 select is(public.record_devotion_heart('20000000-0000-0000-0000-000000000001', repeat('b', 64)), 2::bigint, 'repeated heart from one visitor does not inflate the count');
-select lives_ok($$select public.submit_community_comment('20000000-0000-0000-0000-000000000001', 'New reader', 'Waiting for moderation')$$, 'server can submit a comment for moderation');
+select lives_ok($$select public.submit_community_comment('20000000-0000-0000-0000-000000000001', 'New reader', 'A lasting public comment')$$, 'server can submit a comment to the database');
+
+set local role anon;
+select set_config('request.jwt.claims', '{}', true);
+select is((select count(*)::integer from public.devotion_comments where body = 'A lasting public comment'), 1, 'new comments are immediately visible to public readers after submission');
 
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"10000000-0000-0000-0000-000000000001","role":"authenticated"}', true);
