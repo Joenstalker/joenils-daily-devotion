@@ -43,6 +43,7 @@ export function CommentSection({ devotionId, comments }: { devotionId: string; c
   const [body, setBody] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [visibleComments, setVisibleComments] = useState<PublicComment[] | null>(comments);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setStatus("");
     try {
@@ -50,20 +51,23 @@ export function CommentSection({ devotionId, comments }: { devotionId: string; c
       const response = await fetch("/api/community/comments", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ devotionId, displayName, body, website }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? "The comment could not be submitted.");
-      setBody(""); setStatus(data.message ?? "Thank you. Your comment is waiting for review."); showSuccess(data.message ?? "Thank you. Your comment is waiting for review.");
+      if (data.comment && typeof data.comment.id === "string") {
+        setVisibleComments((current) => [...(current ?? []), data.comment as PublicComment]);
+      }
+      setBody(""); setStatus(data.message ?? "Thank you. Your comment is now visible."); showSuccess(data.message ?? "Thank you. Your comment is now visible.");
     } catch (error) { const message = error instanceof Error ? error.message : "The comment could not be submitted."; setStatus(message); showError(message); }
     finally { setBusy(false); }
   }
   return <section className="community-section" aria-labelledby="comments-title">
-    <div className="community-heading"><div><div className="eyebrow">A shared reflection</div><h2 id="comments-title" className="serif">Leave a comment</h2></div><p>You are welcome to share a thought. Comments are reviewed before they appear here.</p></div>
+    <div className="community-heading"><div><div className="eyebrow">A shared reflection</div><h2 id="comments-title" className="serif">Leave a comment</h2></div><p>You are welcome to share a thought. Your comment will appear here after you send it.</p></div>
     <form className="comment-form" onSubmit={submit}>
       <label className="honeypot" aria-hidden="true">Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
       <label className="field"><span>Your name</span><input required maxLength={60} value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="name" /></label>
       <label className="field"><span>Your comment</span><textarea required maxLength={2000} rows={4} value={body} onChange={(e) => setBody(e.target.value)} /></label>
-      <div className="comment-form-footer"><span aria-live="polite" role="status">{status}</span><button className="button" type="submit" disabled={busy}>{busy ? "Sending…" : "Send for review"}</button></div>
+      <div className="comment-form-footer"><span aria-live="polite" role="status">{status}</span><button className="button" type="submit" disabled={busy}>{busy ? "Posting…" : "Post comment"}</button></div>
     </form>
     <div className="approved-comments" aria-live="polite">
-      {comments === null ? <p className="no-comments" role="status">Comments are temporarily unavailable.</p> : comments.length ? comments.map((comment) => <article className="approved-comment" key={comment.id}><div className="comment-byline"><strong>{comment.display_name}</strong><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })}</time></div><p>{comment.body}</p></article>) : <p className="no-comments">No comments yet. You can be the first to share a kind reflection.</p>}
+      {visibleComments === null ? <p className="no-comments" role="status">Comments are temporarily unavailable.</p> : visibleComments.length ? visibleComments.map((comment) => <article className="approved-comment" key={comment.id}><div className="comment-byline"><strong>{comment.display_name}</strong><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric" })}</time></div><p>{comment.body}</p></article>) : <p className="no-comments">No comments yet. You can be the first to share a kind reflection.</p>}
     </div>
   </section>;
 }

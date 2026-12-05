@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
   try { input = await request.json(); } catch { return NextResponse.json({ error: "Enter a name and comment." }, { status: 400 }); }
   if (!input || typeof input !== "object") return NextResponse.json({ error: "Enter a name and comment." }, { status: 400 });
   const data = input as Record<string, unknown>;
-  if (typeof data.website === "string" && data.website.trim()) return NextResponse.json({ accepted: true });
+  if (typeof data.website === "string" && data.website.trim()) return NextResponse.json({ accepted: true, message: "Thank you for sharing your thought." });
   if (typeof data.displayName !== "string" || data.displayName.length > 60 || typeof data.body !== "string" || data.body.length > 2000) {
     return NextResponse.json({ error: "Please provide a name (up to 60 characters) and a comment (up to 2,000 characters)." }, { status: 400 });
   }
@@ -23,10 +23,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please provide a name (up to 60 characters) and a comment (up to 2,000 characters)." }, { status: 400 });
   }
   if (!(await allowRequest(client, "comment", fingerprint, 5, 900))) return NextResponse.json({ error: "Please wait a little before sending another comment." }, { status: 429 });
-  const { error } = await client.rpc("submit_community_comment", { p_devotion_id: devotionId, p_display_name: displayName, p_body: body });
+  const { data: commentId, error } = await client.rpc("submit_community_comment", { p_devotion_id: devotionId, p_display_name: displayName, p_body: body });
   if (error) {
     console.error("[community-comment] Submission failed", { code: error.code ?? "unknown" });
     return NextResponse.json({ error: "This comment could not be submitted. Please try again." }, { status: 400 });
   }
-  return NextResponse.json({ accepted: true, message: "Thank you. Your comment is waiting for review." }, { status: 201 });
+  if (typeof commentId !== "string") return NextResponse.json({ error: "This comment could not be submitted. Please try again." }, { status: 500 });
+  return NextResponse.json({
+    accepted: true,
+    message: "Thank you. Your comment is now visible.",
+    comment: { id: commentId, display_name: displayName, body, created_at: new Date().toISOString() },
+  }, { status: 201 });
 }
